@@ -1,53 +1,59 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 const styles = {
   header: {
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
-    borderBottom: '2px solid #eee',
-    paddingBottom: '15px',
+    borderBottom: '1px solid #27272A', // Subtle zinc divider instead of harsh white
+    paddingBottom: '16px',
     marginBottom: '30px',
   },
   logo: {
-    fontSize: '22px',
+    fontSize: '20px',
     fontWeight: 'bold',
     background: 'none',
     border: 'none',
     cursor: 'pointer',
-    color: '#2e7d32',
+    color: '#FFFFFF',
+    letterSpacing: '1px',
+    padding: 0,
   },
   nav: {
     display: 'flex',
-    gap: '20px',
+    gap: '12px',
   },
-  btn: (isActive) => ({
+  btn: (isActive, isHovered) => ({
     textTransform: 'uppercase',
-    background: 'none',
-    borderTop: 'none',
-    borderLeft: 'none',
-    borderRight: 'none',
-    borderBottom: isActive ? '2px solid #2e7d32' : 'none',
-    fontWeight: isActive ? 'bold' : 'normal',
-    color: isActive ? '#2e7d32' : '#333',
-    padding: '6px 10px',
+    backgroundColor: isActive || isHovered ? '#18181B' : 'transparent',
+    border: isActive ? '1px solid #27272A' : '1px solid transparent',
+    borderRadius: '6px',
+    fontWeight: isActive ? '600' : '500',
+    color: isActive || isHovered ? '#FFFFFF' : '#A1A1AA',
+    padding: '8px 14px',
     cursor: 'pointer',
-    fontSize: '15px',
+    fontSize: '14px',
+    letterSpacing: '0.5px',
+    transition: 'all 0.2s ease',
   }),
 };
 
 export default function Navbar({ activeTab, onNavClick }) {
+  const [hoveredTab, setHoveredTab] = useState(null);
+
   return (
     <header style={styles.header}>
       <button style={styles.logo} onClick={() => onNavClick('home')}>
-        [YOUR LOGO]
+        BERNARD.
       </button>
       <nav style={styles.nav}>
         {['home', 'portfolio', 'about', 'contact'].map((tab) => (
           <button
             key={tab}
             onClick={() => onNavClick(tab)}
-            style={styles.btn(activeTab === tab)}
+            onMouseEnter={() => setHoveredTab(tab)}
+            onMouseLeave={() => setHoveredTab(null)}
+            style={styles.btn(activeTab === tab, hoveredTab === tab)}
           >
             {tab}
           </button>

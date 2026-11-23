@@ -20,7 +20,7 @@ const SHOWCASE = {
         title: 'VTuber Content & Motion Edits',
         caption: 'High-retention stream highlights, expressive kinetic subtitles, and comedic pacing crafted in DaVinci Resolve.',
         tags: ['DaVinci Resolve', 'Fusion VFX', 'Kinetic Subtitles', 'VTuber Clips'],
-        youtubeUrl: 'https://youtube.com/shorts/p-0W0RKmumc?si=kPPG9lbY_w5GpIu3',
+        youtubeUrl: 'https://youtube.com',
     },
 };
 
@@ -51,7 +51,7 @@ const cardStyles = {
         cursor: 'pointer',
     }),
     viewport: {
-        height: 215,
+        height: 260,
         backgroundColor: '#111113',
         border: '1px solid #27272A',
         borderRadius: 10,

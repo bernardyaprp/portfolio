@@ -35,7 +35,6 @@ const styles = {
         width: '100%',
         boxSizing: 'border-box',
     },
-    // Left Column (Text Description)
     leftCol: {
         width: '100%',
     },
@@ -114,7 +113,6 @@ const styles = {
         letterSpacing: '0.8px',
         fontWeight: 600,
     },
-    // Right Column (Interactive Card)
     card: {
         width: '100%',
         boxSizing: 'border-box',
@@ -142,7 +140,7 @@ const styles = {
         cursor: 'pointer',
     }),
     viewport: {
-        height: 220,
+        height: 260,
         backgroundColor: '#111113',
         border: '1px solid #27272A',
         borderRadius: 10,
@@ -203,7 +201,6 @@ const Home = ({ onViewWork }) => {
 
     return (
         <section style={styles.section}>
-            {/* Left Side: Text Description */}
             <div style={styles.leftCol}>
                 <div style={styles.eyebrow}>
                     <span style={styles.dot} />
@@ -238,7 +235,6 @@ const Home = ({ onViewWork }) => {
                 </div>
             </div>
 
-            {/* Right Side: Interactive Showcase Card */}
             <div style={styles.card}>
                 <div style={styles.tabGroup}>
                     {Object.keys(SHOWCASE).map((key) => (
@@ -258,6 +254,7 @@ const Home = ({ onViewWork }) => {
                             src={activeItem.youtubeUrl}
                             title={activeItem.title}
                             style={styles.iframe}
+                            referrerPolicy="strict-origin-when-cross-origin"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                             allowFullScreen
                         />

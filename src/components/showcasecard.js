@@ -2,21 +2,21 @@ import React, { useState } from 'react';
 
 const SHOWCASE = {
     video: {
-        label: '01 / VIDEO EDITING',
+        label: 'VIDEO EDITING',
         title: 'VTuber Content & Motion Edits',
         caption: 'High-retention stream highlights, expressive kinetic subtitles, and comedic pacing crafted in DaVinci Resolve.',
         tags: ['DaVinci Resolve', 'Fusion VFX', 'Kinetic Subtitles', 'VTuber Clips'],
         isVideoEmbed: true,
     },
     game: {
-        label: '02 / GAME DEV',
+        label: 'GAME DEV',
         title: '2D, 3D & VR Worlds',
         caption: 'Interactive physics, C# gameplay systems, and immersive VR environments built in Unity.',
-        tags: ['Unity', 'C#', 'VR SDK', '3D Level Design'],
+        tags: ['Unity', 'C#', 'VR', '3D Level Design'],
         mediaPlaceholder: '▶  GAMEPLAY SHOWREEL / UNITY SCENE',
     },
     web: {
-        label: '03 / FULL STACK',
+        label: 'FULL STACK',
         title: 'Modern Web Applications',
         caption: 'Responsive interfaces, RESTful APIs, and database-driven apps engineered for speed.',
         tags: ['React', 'Node.js', 'JavaScript', 'SQL'],

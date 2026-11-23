@@ -17,10 +17,11 @@ const SHOWCASE = {
     },
     video: {
         label: '03 / VIDEO EDITING',
-        title: 'Motion & Post-Production',
-        caption: 'High-retention edits, kinetic typography, and sound design crafted frame-by-frame.',
-        tags: ['Premiere Pro', 'After Effects', 'Sound Design'],
-        mediaPlaceholder: '▮▮  TIMELINE & MOTION GRAPHICS REEL',
+        title: 'VTuber Content & Motion Edits',
+        caption: 'High-retention stream highlights, expressive kinetic subtitles, and comedic pacing crafted in DaVinci Resolve.',
+        tags: ['DaVinci Resolve', 'Fusion VFX', 'Kinetic Subtitles', 'VTuber Clips'],
+        // Replace YOUR_VIDEO_ID with your actual YouTube video ID
+        youtubeUrl: 'https://youtube.com/shorts/p-0W0RKmumc?si=MVM4JIVzyPcHyiuz'
     },
 };
 

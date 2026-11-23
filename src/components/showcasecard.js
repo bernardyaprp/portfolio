@@ -130,6 +130,7 @@ const ShowcaseCard = () => {
                         src={activeItem.youtubeUrl}
                         title={activeItem.title}
                         style={cardStyles.iframe}
+                        referrerPolicy="strict-origin-when-cross-origin"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowFullScreen
                     />

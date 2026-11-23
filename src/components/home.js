@@ -98,7 +98,7 @@ const Home = ({ onViewWork }) => {
             <div style={styles.leftCol}>
                 <div style={styles.eyebrow}>
                     <span style={styles.dot} />
-                    <span>SINGAPORE • REPUBLIC POLYTECHNIC</span>
+                    <span>SINGAPORE</span>
                 </div>
 
                 <h1 style={styles.title}>Hi, I'm Bernard.</h1>

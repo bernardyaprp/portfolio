@@ -20,8 +20,7 @@ const SHOWCASE = {
         title: 'VTuber Content & Motion Edits',
         caption: 'High-retention stream highlights, expressive kinetic subtitles, and comedic pacing crafted in DaVinci Resolve.',
         tags: ['DaVinci Resolve', 'Fusion VFX', 'Kinetic Subtitles', 'VTuber Clips'],
-        // Replace YOUR_VIDEO_ID with your actual YouTube video ID
-        youtubeUrl: 'https://youtube.com/shorts/p-0W0RKmumc?si=MVM4JIVzyPcHyiuz'
+        youtubeUrl: 'https://youtube.com',
     },
 };
 
@@ -52,7 +51,7 @@ const cardStyles = {
         cursor: 'pointer',
     }),
     viewport: {
-        height: 190,
+        height: 215,
         backgroundColor: '#111113',
         border: '1px solid #27272A',
         borderRadius: 10,
@@ -60,6 +59,7 @@ const cardStyles = {
         alignItems: 'center',
         justifyContent: 'center',
         marginBottom: 18,
+        overflow: 'hidden',
         backgroundImage: 'repeating-linear-gradient(45deg, #111113 0, #111113 10px, #18181B 10px, #18181B 11px)',
     },
     viewportBadge: {
@@ -70,6 +70,11 @@ const cardStyles = {
         color: '#FFFFFF',
         fontSize: 12,
         fontFamily: 'monospace',
+    },
+    iframe: {
+        width: '100%',
+        height: '100%',
+        border: 'none',
     },
     title: {
         color: '#FFFFFF',
@@ -102,7 +107,7 @@ const cardStyles = {
 };
 
 const ShowcaseCard = () => {
-    const [selected, setSelected] = useState('game');
+    const [selected, setSelected] = useState('video');
     const activeItem = SHOWCASE[selected];
 
     return (
@@ -120,9 +125,19 @@ const ShowcaseCard = () => {
             </div>
 
             <div style={cardStyles.viewport}>
-                <div style={cardStyles.viewportBadge}>
-                    {activeItem.mediaPlaceholder}
-                </div>
+                {activeItem.youtubeUrl ? (
+                    <iframe
+                        src={activeItem.youtubeUrl}
+                        title={activeItem.title}
+                        style={cardStyles.iframe}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                    />
+                ) : (
+                    <div style={cardStyles.viewportBadge}>
+                        {activeItem.mediaPlaceholder}
+                    </div>
+                )}
             </div>
 
             <h3 style={cardStyles.title}>{activeItem.title}</h3>

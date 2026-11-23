@@ -1,26 +1,26 @@
 import React, { useState } from 'react';
 
 const SHOWCASE = {
+    video: {
+        label: '01 / VIDEO EDITING',
+        title: 'VTuber Content & Motion Edits',
+        caption: 'High-retention stream highlights, expressive kinetic subtitles, and comedic pacing crafted in DaVinci Resolve.',
+        tags: ['DaVinci Resolve', 'Fusion VFX', 'Kinetic Subtitles', 'VTuber Clips'],
+        isVideoEmbed: true,
+    },
     game: {
-        label: '01 / GAME DEV',
+        label: '02 / GAME DEV',
         title: '2D, 3D & VR Worlds',
         caption: 'Interactive physics, C# gameplay systems, and immersive VR environments built in Unity.',
         tags: ['Unity', 'C#', 'VR SDK', '3D Level Design'],
         mediaPlaceholder: '▶  GAMEPLAY SHOWREEL / UNITY SCENE',
     },
     web: {
-        label: '02 / FULL STACK',
+        label: '03 / FULL STACK',
         title: 'Modern Web Applications',
         caption: 'Responsive interfaces, RESTful APIs, and database-driven apps engineered for speed.',
         tags: ['React', 'Node.js', 'JavaScript', 'SQL'],
         mediaPlaceholder: '</>  LIVE WEB APP INTERFACE PREVIEW',
-    },
-    video: {
-        label: '03 / VIDEO EDITING',
-        title: 'VTuber Content & Motion Edits',
-        caption: 'High-retention stream highlights, expressive kinetic subtitles, and comedic pacing crafted in DaVinci Resolve.',
-        tags: ['DaVinci Resolve', 'Fusion VFX', 'Kinetic Subtitles', 'VTuber Clips'],
-        youtubeUrl: 'https://youtube.com',
     },
 };
 
@@ -51,7 +51,7 @@ const cardStyles = {
         cursor: 'pointer',
     }),
     viewport: {
-        height: 260,
+        height: 280,
         backgroundColor: '#111113',
         border: '1px solid #27272A',
         borderRadius: 10,
@@ -70,11 +70,6 @@ const cardStyles = {
         color: '#FFFFFF',
         fontSize: 12,
         fontFamily: 'monospace',
-    },
-    iframe: {
-        width: '100%',
-        height: '100%',
-        border: 'none',
     },
     title: {
         color: '#FFFFFF',
@@ -125,13 +120,15 @@ const ShowcaseCard = () => {
             </div>
 
             <div style={cardStyles.viewport}>
-                {activeItem.youtubeUrl ? (
+                {activeItem.isVideoEmbed ? (
                     <iframe
-                        src={activeItem.youtubeUrl}
-                        title={activeItem.title}
-                        style={cardStyles.iframe}
+                        width="100%"
+                        height="100%"
+                        src="https://www.youtube.com/embed/p-0W0RKmumc"
+                        title="The ONE Item That Solves EVERYTHING In 7 Days To Die!"
+                        frameBorder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         referrerPolicy="strict-origin-when-cross-origin"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowFullScreen
                     />
                 ) : (

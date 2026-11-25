@@ -25,12 +25,12 @@ const About = () => {
     <section>
       <h2>About Me</h2>
       <p style={styles.text}>
-        I am a developer and creator passionate about full-stack web
-        development, interactive game design, and video editing. I enjoy
-        building responsive web applications and immersive digital experiences
-        that combine clean code with strong visual storytelling. My goal is to
-        keep growing as a versatile engineer across both web and game
-        technologies.
+        I am a full-stack web and Unity developer with a strong interest in{' '}
+        <strong>Smart City Technology</strong>, particularly in the areas of IoT,
+        digital twins and data visualization. While my current hands-on
+        experience comes from building web applications (React, SQL) and 2D,
+        3D, and VR games in Unity. Alongside coding, I also enjoy video editing and motion graphics, with the goal of building
+        practical digital solutions for smarter spaces in the future.
       </p>
 
       <h3>Skillset</h3>
@@ -40,8 +40,7 @@ const About = () => {
           CSS, SQL
         </li>
         <li>
-          <strong>Game Development:</strong> 2D, 3D &amp; VR development using
-          Unity
+          <strong>Game Development:</strong> 2D, 3D &amp; VR games using Unity
         </li>
         <li>
           <strong>Creative &amp; Media:</strong> Video Editing &amp; Motion

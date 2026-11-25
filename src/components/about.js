@@ -1,4 +1,6 @@
 import React from 'react';
+import iteCert from '../images/ITECommScholarship.png';
+import ciscoCert from '../images/CiscoHardwareBasics.png';
 
 const styles = {
   text: { color: '#FFFFFF', lineHeight: 1.6 },
@@ -54,7 +56,7 @@ const About = () => {
         <div style={styles.certCard}>
           <strong>ITE Communication Scholarship</strong>
           <img
-            src={process.env.PUBLIC_URL + '/images/ITECommScholarship.png'}
+            src={iteCert}
             alt="ITE Communication Scholarship Certificate"
             style={styles.certImage}
           />
@@ -63,7 +65,7 @@ const About = () => {
         <div style={styles.certCard}>
           <strong>Cisco Hardware Basics</strong>
           <img
-            src={process.env.PUBLIC_URL + '/images/CiscoHardwareBasics.png'}
+            src={ciscoCert}
             alt="Cisco Hardware Basics Certificate"
             style={styles.certImage}
           />

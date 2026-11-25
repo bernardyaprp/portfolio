@@ -188,8 +188,7 @@ const PROJECTS = [
         audience: 'General livestream viewers, VTuber fans, and casual mobile audiences scrolling short-form feeds.',
         concept: 'Focused on comedic timing and retention using layered sound effects (SFX), dynamic zoom cuts, and animated subtitles to highlight key reactions.',
         skills: ['Video Editing', 'Audio Mixing & SFX', 'Motion Graphics'],
-        videoUrl: 'https://youtube.com',
-        githubUrl: 'https://youtube.com',
+        videoUrl: 'https://www.youtube.com/embed/p-0W0RKmumc',
     },
 ];
 

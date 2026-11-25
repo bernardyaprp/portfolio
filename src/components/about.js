@@ -51,19 +51,19 @@ const About = () => {
       <h3>Certifications</h3>
       <div style={styles.certGrid}>
         <div style={styles.certCard}>
-          <strong>HackerRank CSS (Basic)</strong>
+          <strong>ITE Communication Scholarship</strong>
           <img
-            src="/images/css-certificate.png"
-            alt="HackerRank CSS (Basic) Certificate"
+            src="/images/ITECommScholarship.png"
+            alt="ITE Communication Scholarship Certificate"
             style={styles.certImage}
           />
         </div>
 
         <div style={styles.certCard}>
-          <strong>HackerRank JavaScript (Basic)</strong>
+          <strong>Cisco Hardware Basics (Basic)</strong>
           <img
-            src="/images/js-certificate.png"
-            alt="HackerRank JavaScript (Basic) Certificate"
+            src="/images/cisco-hardware-basics.png"
+            alt="Cisco Hardware Basics (Basic) Certificate"
             style={styles.certImage}
           />
         </div>

@@ -25,15 +25,28 @@ const About = () => {
     <section>
       <h2>About Me</h2>
       <p style={styles.text}>
-        Write a brief introduction about yourself, your passion for software
-        development, game design, and video editing, and your career goals.
+        I am a developer and creator passionate about full-stack web
+        development, interactive game design, and video editing. I enjoy
+        building responsive web applications and immersive digital experiences
+        that combine clean code with strong visual storytelling. My goal is to
+        keep growing as a versatile engineer across both web and game
+        technologies.
       </p>
 
-      <h3>Core Capabilities</h3>
+      <h3>Skillset</h3>
       <ul style={styles.text}>
-        <li>Full Stack Web Application Development</li>
-        <li>2D, 3D & VR Game Development</li>
-        <li>Video Editing & Motion Graphics</li>
+        <li>
+          <strong>Full-Stack Web Development:</strong> React, JavaScript, HTML,
+          CSS, SQL
+        </li>
+        <li>
+          <strong>Game Development:</strong> 2D, 3D &amp; VR development using
+          Unity
+        </li>
+        <li>
+          <strong>Creative &amp; Media:</strong> Video Editing &amp; Motion
+          Graphics
+        </li>
       </ul>
 
       <h3>Certifications</h3>

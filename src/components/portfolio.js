@@ -182,9 +182,9 @@ const PROJECTS = [
     },
     {
         id: 6,
-        title: 'VTuber Stream Highlights — YouTube Short',
+        title: 'VTuber Scripted Short — YouTube Short',
         category: 'Video Editing',
-        summary: 'A fast-paced, under-1-minute vertical highlight clip edited for a VTuber, turning livestream moments into engaging short-form content.',
+        summary: 'A fast-paced, under-1-minute vertical highlight clip edited for a VTuber.',
         audience: 'General livestream viewers, VTuber fans, and casual mobile audiences scrolling short-form feeds.',
         concept: 'Focused on comedic timing and retention using layered sound effects (SFX), dynamic zoom cuts, and animated subtitles to highlight key reactions.',
         skills: ['Video Editing', 'Audio Mixing & SFX', 'Motion Graphics'],

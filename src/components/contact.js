@@ -29,8 +29,8 @@ const Contact = () => {
       <h2>Contact Me</h2>
       <p style={styles.text}>
         <strong>Email:</strong>{' '}
-        <a href="mailto:your.email@myrp.edu.sg" style={styles.link}>
-          your.email@myrp.edu.sg
+        <a href="mailto:25048964@myrp.edu.sg" style={styles.link}>
+          25048964@myrp.edu.sg
         </a>
       </p>
       <p style={styles.text}>

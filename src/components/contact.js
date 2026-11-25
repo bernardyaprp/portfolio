@@ -41,7 +41,6 @@ const Contact = () => {
           rel="noreferrer"
           style={styles.link}
         >
-          https://github.com/bernardyaprp
         </a>
       </p>
 

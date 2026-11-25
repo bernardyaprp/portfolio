@@ -1,6 +1,6 @@
 import React from 'react';
-import iteCert from '../images/ITECommScholarship.png';
-import ciscoCert from '../images/CiscoHardwareBasics.png';
+import iteCert from './images/ITECommScholarship.png';
+import ciscoCert from './images/CiscoHardwareBasics.png';
 
 const styles = {
   text: { color: '#FFFFFF', lineHeight: 1.6 },

@@ -41,10 +41,11 @@ const Contact = () => {
           rel="noreferrer"
           style={styles.link}
         >
+          https://github.com/bernardyaprp
         </a>
       </p>
 
-      {/* Replace YOUR_FORM_ID with the actual ID from your Formspree dashboard */}
+      {/* Replace YOUR_FORM_ID with your actual Formspree endpoint ID */}
       <form action="https://formspree.io" method="POST" style={styles.form}>
         <input type="text" name="name" placeholder="Your Name" required style={styles.input} />
         <input type="email" name="email" placeholder="Your Email" required style={styles.input} />

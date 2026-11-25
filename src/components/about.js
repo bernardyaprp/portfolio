@@ -27,10 +27,11 @@ const About = () => {
       <p style={styles.text}>
         I am a full-stack web and Unity developer with a strong interest in{' '}
         <strong>Smart City Technology</strong>, particularly in the areas of IoT,
-        digital twins and data visualization. While my current hands-on
-        experience comes from building web applications (React, SQL) and 2D,
-        3D, and VR games in Unity. Alongside coding, I also enjoy video editing, with the goal of building
-        practical digital solutions for smarter spaces in the future.
+        digital twins, and data visualization. My current hands-on experience
+        comes from building web applications (React, SQL) and 2D, 3D, and VR
+        games in Unity. Alongside coding, I also enjoy video editing, with the
+        goal of building practical digital solutions for smarter spaces in the
+        future.
       </p>
 
       <h3>Skillset</h3>
@@ -60,10 +61,10 @@ const About = () => {
         </div>
 
         <div style={styles.certCard}>
-          <strong>Cisco Hardware Basics (Basic)</strong>
+          <strong>Cisco Hardware Basics</strong>
           <img
-            src="/images/cisco-hardware-basics.png"
-            alt="Cisco Hardware Basics (Basic) Certificate"
+            src="/images/CiscoHardwareBasics.png"
+            alt="Cisco Hardware Basics Certificate"
             style={styles.certImage}
           />
         </div>

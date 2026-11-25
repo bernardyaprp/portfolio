@@ -36,12 +36,23 @@ const Contact = () => {
       <p style={styles.text}>
         <strong>GitHub:</strong>{' '}
         <a
-          href="https://github.com/bernardyaprp"
+          href="https://github.com"
           target="_blank"
           rel="noreferrer"
           style={styles.link}
         >
-          https://github.com/bernardyaprp
+          https://github.com
+        </a>
+      </p>
+      <p style={styles.text}>
+        <strong>Video Editing Portfolio:</strong>{' '}
+        <a
+          href="https://dignityvt.carrd.co/"
+          target="_blank"
+          rel="noreferrer"
+          style={styles.link}
+        >
+          https://dignityvt.carrd.co/
         </a>
       </p>
 

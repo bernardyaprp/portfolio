@@ -54,7 +54,7 @@ const About = () => {
         <div style={styles.certCard}>
           <strong>ITE Communication Scholarship</strong>
           <img
-            src="/images/ITECommScholarship.png"
+            src={process.env.PUBLIC_URL + '/images/ITECommScholarship.png'}
             alt="ITE Communication Scholarship Certificate"
             style={styles.certImage}
           />
@@ -63,7 +63,7 @@ const About = () => {
         <div style={styles.certCard}>
           <strong>Cisco Hardware Basics</strong>
           <img
-            src="/images/CiscoHardwareBasics.png"
+            src={process.env.PUBLIC_URL + '/images/CiscoHardwareBasics.png'}
             alt="Cisco Hardware Basics Certificate"
             style={styles.certImage}
           />

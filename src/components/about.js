@@ -29,7 +29,7 @@ const About = () => {
         <strong>Smart City Technology</strong>, particularly in the areas of IoT,
         digital twins and data visualization. While my current hands-on
         experience comes from building web applications (React, SQL) and 2D,
-        3D, and VR games in Unity. Alongside coding, I also enjoy video editing and motion graphics, with the goal of building
+        3D, and VR games in Unity. Alongside coding, I also enjoy video editing, with the goal of building
         practical digital solutions for smarter spaces in the future.
       </p>
 

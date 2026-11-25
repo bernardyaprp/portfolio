@@ -29,7 +29,7 @@ const Contact = () => {
             <h2>Contact Me</h2>
             <p style={styles.text}><strong>Email:</strong> your.email@myrp.edu.sg</p>
             <p style={styles.text}>
-                <strong>GitHub:</strong> <a href="https://github.com" target="_blank" rel="noreferrer" style={styles.link}>://github.com</a>
+                <strong>GitHub: https://github.com/bernardyaprp</strong> <a href="https://github.com/bernardyaprp" target="_blank" rel="noreferrer" style={styles.link}>://github.com</a>
             </p>
 
             <form action="https://formspree.io" method="POST" style={styles.form}>

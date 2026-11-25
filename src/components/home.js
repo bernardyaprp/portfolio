@@ -112,7 +112,7 @@ const Home = ({ onViewWork }) => {
                 <button style={styles.ctaBtn} onClick={onViewWork}>
                     View My Work →
                 </button>
-
+        
                 <div style={styles.statsRow}>
                     <div>
                         <div style={styles.statNum}>Full Stack</div>

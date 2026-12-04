@@ -5,7 +5,7 @@ const styles = {
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
-    borderBottom: '1px solid #27272A',
+    borderBottom: '1px solid #27272A', // Subtle zinc divider instead of harsh white
     paddingBottom: '16px',
     marginBottom: '30px',
   },
@@ -20,7 +20,7 @@ const styles = {
     padding: 0,
     display: 'inline-flex',
     alignItems: 'center',
-    minHeight: '24px', // Prevents header height from jumping when text clears
+    minHeight: '24px',
   },
   cursor: {
     display: 'inline-block',
@@ -57,7 +57,7 @@ export default function Navbar({ activeTab, onNavClick }) {
 
     const runTypingAnimation = () => {
       let index = 0;
-      setDisplayedText(''); // Clear text to restart
+      setDisplayedText('');
 
       typingTimer = setInterval(() => {
         index += 1;
@@ -66,16 +66,12 @@ export default function Navbar({ activeTab, onNavClick }) {
         if (index >= fullText.length) {
           clearInterval(typingTimer);
         }
-      }, 120); // Typing speed (ms per letter)
+      }, 120);
     };
 
-    // 1. Run immediately on initial mount
     runTypingAnimation();
-
-    // 2. Re-run every 60,000ms (1 minute)
     const minuteInterval = setInterval(runTypingAnimation, 60000);
 
-    // Cleanup timers if component unmounts
     return () => {
       clearInterval(typingTimer);
       clearInterval(minuteInterval);
@@ -84,7 +80,6 @@ export default function Navbar({ activeTab, onNavClick }) {
 
   return (
     <header style={styles.header}>
-      {/* Inline keyframes for the blinking cursor */}
       <style>
         {`
           @keyframes blink {
@@ -93,12 +88,10 @@ export default function Navbar({ activeTab, onNavClick }) {
           }
         `}
       </style>
-
       <button style={styles.logo} onClick={() => onNavClick('home')}>
         <span>{displayedText}</span>
         <span style={styles.cursor}>|</span>
       </button>
-
       <nav style={styles.nav}>
         {['home', 'portfolio', 'about', 'contact'].map((tab) => (
           <button

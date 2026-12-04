@@ -1,20 +1,19 @@
 import React, { useState, useEffect } from 'react';
+import { NavLink } from 'react-router-dom';
 
 const styles = {
   header: {
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
-    borderBottom: '1px solid #27272A', // Subtle zinc divider instead of harsh white
+    borderBottom: '1px solid #27272A',
     paddingBottom: '16px',
     marginBottom: '30px',
   },
   logo: {
     fontSize: '20px',
     fontWeight: 'bold',
-    background: 'none',
-    border: 'none',
-    cursor: 'pointer',
+    textDecoration: 'none',
     color: '#FFFFFF',
     letterSpacing: '1px',
     padding: 0,
@@ -34,6 +33,7 @@ const styles = {
   },
   btn: (isActive, isHovered) => ({
     textTransform: 'uppercase',
+    textDecoration: 'none',
     backgroundColor: isActive || isHovered ? '#18181B' : 'transparent',
     border: isActive ? '1px solid #27272A' : '1px solid transparent',
     borderRadius: '6px',
@@ -47,25 +47,27 @@ const styles = {
   }),
 };
 
-export default function Navbar({ activeTab, onNavClick }) {
+const navItems = [
+  { label: 'home', path: '/' },
+  { label: 'portfolio', path: '/portfolio' },
+  { label: 'about', path: '/about' },
+  { label: 'contact', path: '/contact' },
+];
+
+export default function Navbar({ onResetProject }) {
   const [hoveredTab, setHoveredTab] = useState(null);
   const [displayedText, setDisplayedText] = useState('');
-  const fullText = 'BERNARD';
+  const fullText = 'BERNARD.';
 
   useEffect(() => {
     let typingTimer;
-
     const runTypingAnimation = () => {
       let index = 0;
       setDisplayedText('');
-
       typingTimer = setInterval(() => {
         index += 1;
         setDisplayedText(fullText.slice(0, index));
-
-        if (index >= fullText.length) {
-          clearInterval(typingTimer);
-        }
+        if (index >= fullText.length) clearInterval(typingTimer);
       }, 120);
     };
 
@@ -88,21 +90,24 @@ export default function Navbar({ activeTab, onNavClick }) {
           }
         `}
       </style>
-      <button style={styles.logo} onClick={() => onNavClick('home')}>
+
+      <NavLink to="/" style={styles.logo} onClick={onResetProject}>
         <span>{displayedText}</span>
         <span style={styles.cursor}>|</span>
-      </button>
+      </NavLink>
+
       <nav style={styles.nav}>
-        {['home', 'portfolio', 'about', 'contact'].map((tab) => (
-          <button
-            key={tab}
-            onClick={() => onNavClick(tab)}
-            onMouseEnter={() => setHoveredTab(tab)}
+        {navItems.map(({ label, path }) => (
+          <NavLink
+            key={path}
+            to={path}
+            onClick={onResetProject}
+            onMouseEnter={() => setHoveredTab(label)}
             onMouseLeave={() => setHoveredTab(null)}
-            style={styles.btn(activeTab === tab, hoveredTab === tab)}
+            style={({ isActive }) => styles.btn(isActive, hoveredTab === label)}
           >
-            {tab}
-          </button>
+            {label}
+          </NavLink>
         ))}
       </nav>
     </header>

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import ShowcaseCard from './showcasecard';
 
 const styles = {
@@ -6,14 +6,15 @@ const styles = {
         paddingTop: 40,
         paddingBottom: 60,
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-        alignItems: 'center',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+        alignItems: 'start',
         gap: 48,
         width: '100%',
         boxSizing: 'border-box',
     },
     leftCol: {
         width: '100%',
+        minWidth: 0,
     },
     eyebrow: {
         display: 'inline-flex',
@@ -69,6 +70,10 @@ const styles = {
         cursor: 'pointer',
         fontSize: 15,
         marginBottom: 36,
+        transition: 'background-color 0.2s ease',
+    },
+    ctaBtnHovered: {
+        backgroundColor: '#A1A1AA',
     },
     statsRow: {
         display: 'flex',
@@ -93,6 +98,8 @@ const styles = {
 };
 
 const Home = ({ onViewWork }) => {
+    const [btnHovered, setBtnHovered] = useState(false);
+
     return (
         <section style={styles.section}>
             <div style={styles.leftCol}>
@@ -103,20 +110,28 @@ const Home = ({ onViewWork }) => {
 
                 <h1 style={styles.title}>Hi, I'm Bernard.</h1>
                 <h2 style={styles.tagline}>
-                    Full Stack Developer, Game Creator & Video Editor based in Singapore.
+                    Full Stack Developer, Game Creator &amp; Video Editor based in Singapore.
                 </h2>
                 <p style={styles.intro}>
                     I build responsive web applications, interactive 2D/3D/VR games, and engaging video edits. Currently a Year 2 Diploma in Information Technology student at Republic Polytechnic.
                 </p>
 
-                <button style={styles.ctaBtn} onClick={onViewWork}>
+                <button
+                    style={{
+                        ...styles.ctaBtn,
+                        ...(btnHovered ? styles.ctaBtnHovered : {}),
+                    }}
+                    onMouseEnter={() => setBtnHovered(true)}
+                    onMouseLeave={() => setBtnHovered(false)}
+                    onClick={onViewWork}
+                >
                     View My Work →
                 </button>
         
                 <div style={styles.statsRow}>
                     <div>
                         <div style={styles.statNum}>Full Stack</div>
-                        <div style={styles.statLabel}>Web & APIs</div>
+                        <div style={styles.statLabel}>Web &amp; APIs</div>
                     </div>
                     <div>
                         <div style={styles.statNum}>2D / 3D / VR</div>

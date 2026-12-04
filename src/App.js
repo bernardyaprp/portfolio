@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { HashRouter, Routes, Route, useNavigate } from 'react-router-dom';
+import { HashRouter, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 import Navbar from './components/navbar';
 import Home from './components/home';
 import Portfolio from './components/portfolio';
@@ -18,11 +18,15 @@ const styles = {
     margin: '0 auto',
     padding: 20,
   },
+  pageTransition: {
+    animation: 'fadeSlideIn 0.25s ease-out forwards',
+  },
 };
 
 function AppContent() {
   const [selectedProject, setSelectedProject] = useState(null);
   const navigate = useNavigate();
+  const location = useLocation(); // Detects route changes
 
   useEffect(() => {
     document.body.style.margin = '0';
@@ -36,26 +40,44 @@ function AppContent() {
 
   return (
     <div style={styles.pageWrapper}>
+      <style>
+        {`
+          @keyframes fadeSlideIn {
+            from {
+              opacity: 0;
+              transform: translateY(8px);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+        `}
+      </style>
+
       <div style={styles.container}>
         <Navbar onResetProject={handleResetProject} />
 
-        <Routes>
-          <Route
-            path="/"
-            element={<Home onViewWork={() => navigate('/portfolio')} />}
-          />
-          <Route
-            path="/portfolio"
-            element={
-              <Portfolio
-                selectedProject={selectedProject}
-                setSelectedProject={setSelectedProject}
-              />
-            }
-          />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-        </Routes>
+        {/* key={location.pathname} replays the fadeSlideIn animation on every page change */}
+        <div key={location.pathname} style={styles.pageTransition}>
+          <Routes>
+            <Route
+              path="/"
+              element={<Home onViewWork={() => navigate('/portfolio')} />}
+            />
+            <Route
+              path="/portfolio"
+              element={
+                <Portfolio
+                  selectedProject={selectedProject}
+                  setSelectedProject={setSelectedProject}
+                />
+              }
+            />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+          </Routes>
+        </div>
       </div>
     </div>
   );

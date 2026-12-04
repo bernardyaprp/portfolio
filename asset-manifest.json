@@ -1,12 +1,12 @@
 {
   "files": {
-    "main.js": "/portfolio/static/js/main.d5bdb676.js",
+    "main.js": "/portfolio/static/js/main.d1e88bd6.js",
     "static/media/ITECommScholarship.png": "/portfolio/static/media/ITECommScholarship.8581f73a27dca53967c4.png",
     "static/media/CiscoHardwareBasics.png": "/portfolio/static/media/CiscoHardwareBasics.f07fdddc28077c3d282a.png",
     "index.html": "/portfolio/index.html",
-    "main.d5bdb676.js.map": "/portfolio/static/js/main.d5bdb676.js.map"
+    "main.d1e88bd6.js.map": "/portfolio/static/js/main.d1e88bd6.js.map"
   },
   "entrypoints": [
-    "static/js/main.d5bdb676.js"
+    "static/js/main.d1e88bd6.js"
   ]
 }

@@ -12,9 +12,9 @@ const styles = {
     justifyContent: 'space-between',
     alignItems: 'center',
     borderBottom: '1px solid #27272A',
-    paddingTop: '16px',
-    paddingBottom: '16px',
-    marginBottom: '30px',
+    paddingTop: '10px',
+    paddingBottom: '10px',
+    marginBottom: '15px',
   },
   logo: {
     fontSize: '20px',

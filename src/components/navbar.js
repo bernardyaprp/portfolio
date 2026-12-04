@@ -50,7 +50,7 @@ const styles = {
 export default function Navbar({ activeTab, onNavClick }) {
   const [hoveredTab, setHoveredTab] = useState(null);
   const [displayedText, setDisplayedText] = useState('');
-  const fullText = 'BERNARD.';
+  const fullText = 'BERNARD';
 
   useEffect(() => {
     let typingTimer;

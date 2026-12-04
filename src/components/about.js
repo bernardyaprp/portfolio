@@ -9,14 +9,14 @@ const styles = {
   },
   heading: {
     color: '#FFFFFF',
-    fontSize: 22,
+    fontSize: 30,
     fontWeight: 700,
     marginBottom: 14,
   },
   text: {
     color: '#E4E4E7',
     lineHeight: 1.7,
-    fontSize: 15,
+    fontSize: 22,
     marginTop: 0,
     marginBottom: 14,
   },

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { HashRouter, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 import Navbar from './components/navbar';
+import Footer from './components/footer';
 import Home from './components/home';
 import Portfolio from './components/portfolio';
 import About from './components/about';
@@ -15,10 +16,15 @@ const styles = {
   },
   container: {
     maxWidth: 1000,
+    minHeight: '100vh',
     margin: '0 auto',
-    padding: 20,
+    padding: '0 20px 20px 20px',
+    boxSizing: 'border-box',
+    display: 'flex',
+    flexDirection: 'column',
   },
-  pageTransition: {
+  mainContent: {
+    flex: 1,
     animation: 'fadeSlideIn 0.25s ease-out forwards',
   },
 };
@@ -26,7 +32,7 @@ const styles = {
 function AppContent() {
   const [selectedProject, setSelectedProject] = useState(null);
   const navigate = useNavigate();
-  const location = useLocation(); // Detects route changes
+  const location = useLocation();
 
   useEffect(() => {
     document.body.style.margin = '0';
@@ -45,7 +51,7 @@ function AppContent() {
           @keyframes fadeSlideIn {
             from {
               opacity: 0;
-              transform: translateY(10px);
+              transform: translateY(8px);
             }
             to {
               opacity: 1;
@@ -58,8 +64,7 @@ function AppContent() {
       <div style={styles.container}>
         <Navbar onResetProject={handleResetProject} />
 
-        {/* key={location.pathname} replays the fadeSlideIn animation on every page change */}
-        <div key={location.pathname} style={styles.pageTransition}>
+        <div key={location.pathname} style={styles.mainContent}>
           <Routes>
             <Route
               path="/"
@@ -78,6 +83,8 @@ function AppContent() {
             <Route path="/contact" element={<Contact />} />
           </Routes>
         </div>
+
+        <Footer />
       </div>
     </div>
   );

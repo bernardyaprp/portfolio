@@ -1,12 +1,19 @@
 {
   "files": {
-    "main.js": "/portfolio/static/js/main.d1e88bd6.js",
+    "main.js": "/portfolio/static/js/main.1784a018.js",
+    "static/media/2DGame2.png": "/portfolio/static/media/2DGame2.a27d46f3e4676ae454cd.png",
+    "static/media/VRGame3.png": "/portfolio/static/media/VRGame3.0f172b85dbeab50136e1.png",
+    "static/media/3DGame1.png": "/portfolio/static/media/3DGame1.afb049e99ec493a88d73.png",
+    "static/media/VRGame2.png": "/portfolio/static/media/VRGame2.eda4f9e2e7f46c5ce906.png",
     "static/media/ITECommScholarship.png": "/portfolio/static/media/ITECommScholarship.8581f73a27dca53967c4.png",
+    "static/media/VRGame1.png": "/portfolio/static/media/VRGame1.6d278c19d10594d7d290.png",
+    "static/media/3DGame2.png": "/portfolio/static/media/3DGame2.8e2b4231f9da981029fb.png",
     "static/media/CiscoHardwareBasics.png": "/portfolio/static/media/CiscoHardwareBasics.f07fdddc28077c3d282a.png",
+    "static/media/2DGame1.png": "/portfolio/static/media/2DGame1.5a532adb7ed76bf6a73f.png",
     "index.html": "/portfolio/index.html",
-    "main.d1e88bd6.js.map": "/portfolio/static/js/main.d1e88bd6.js.map"
+    "main.1784a018.js.map": "/portfolio/static/js/main.1784a018.js.map"
   },
   "entrypoints": [
-    "static/js/main.d1e88bd6.js"
+    "static/js/main.1784a018.js"
   ]
 }

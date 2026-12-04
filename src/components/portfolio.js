@@ -303,8 +303,8 @@ const Portfolio = ({ selectedProject, setSelectedProject }) => {
                         </FadeInSection>
 
                         <div style={styles.grid}>
-                            {categoryProjects.map((project, idx) => (
-                                <FadeInSection key={project.id} delay={(idx % 2) * 120}>
+                            {categoryProjects.map((project) => (
+                                <FadeInSection key={project.id}>
                                     <div
                                         onClick={() => setSelectedProject(project)}
                                         onMouseEnter={() => setHoveredCard(project.id)}

@@ -39,7 +39,7 @@ const About = () => {
         </p>
       </FadeInSection>
 
-      <FadeInSection delay={100}>
+      <FadeInSection>
         <h3>Skillset</h3>
         <ul style={styles.text}>
           <li>
@@ -56,12 +56,12 @@ const About = () => {
         </ul>
       </FadeInSection>
 
-      <FadeInSection delay={150}>
+      <FadeInSection>
         <h3>Certifications</h3>
       </FadeInSection>
 
       <div style={styles.certGrid}>
-        <FadeInSection delay={100}>
+        <FadeInSection>
           <div style={styles.certCard}>
             <strong>ITE Communication Scholarship</strong>
             <img
@@ -72,7 +72,7 @@ const About = () => {
           </div>
         </FadeInSection>
 
-        <FadeInSection delay={220}>
+        <FadeInSection>
           <div style={styles.certCard}>
             <strong>Cisco Hardware Basics</strong>
             <img

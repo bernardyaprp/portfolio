@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import FadeInSection from './fadein';
 
 const styles = {
     categorySection: {
@@ -24,6 +25,8 @@ const styles = {
         backgroundColor: '#18181B',
         transition: 'background-color 0.2s ease, border-color 0.2s ease',
         cursor: 'pointer',
+        height: '100%',
+        boxSizing: 'border-box',
     },
     cardHovered: {
         backgroundColor: '#27272A',
@@ -188,10 +191,9 @@ const PROJECTS = [
         audience: 'General livestream viewers, VTuber fans, and casual mobile audiences scrolling short-form feeds.',
         concept: 'Focused on comedic timing and retention using layered sound effects (SFX), dynamic zoom cuts, and animated subtitles to highlight key reactions.',
         skills: ['Video Editing', 'Audio Mixing & SFX', 'Motion Graphics'],
-        videoUrl: 'https://www.youtube.com/embed/p-0W0RKmumc',
+        videoUrl: 'https://youtube.com',
     },
 ];
-
 const Portfolio = ({ selectedProject, setSelectedProject }) => {
     const [hoveredCard, setHoveredCard] = useState(null);
     const [backHovered, setBackHovered] = useState(false);
@@ -215,59 +217,75 @@ const Portfolio = ({ selectedProject, setSelectedProject }) => {
                     </button>
                 </div>
 
-                <h2>{selectedProject.title}</h2>
-                <p>
-                    <strong>Category:</strong> {selectedProject.category} | <strong>Skills:</strong> {selectedProject.skills.join(', ')}
-                </p>
+                <FadeInSection>
+                    <h2>{selectedProject.title}</h2>
+                    <p>
+                        <strong>Category:</strong> {selectedProject.category} | <strong>Skills:</strong> {selectedProject.skills.join(', ')}
+                    </p>
+                </FadeInSection>
 
                 {isVideo ? (
                     <>
-                        <h3>1. Overview</h3>
-                        <p>{selectedProject.summary}</p>
+                        <FadeInSection delay={80}>
+                            <h3>1. Overview</h3>
+                            <p>{selectedProject.summary}</p>
+                        </FadeInSection>
 
-                        <h3>2. Target Audience</h3>
-                        <p>{selectedProject.audience}</p>
+                        <FadeInSection delay={120}>
+                            <h3>2. Target Audience</h3>
+                            <p>{selectedProject.audience}</p>
+                        </FadeInSection>
 
-                        <h3>3. Creative Concept & Execution</h3>
-                        <p>{selectedProject.concept}</p>
+                        <FadeInSection delay={160}>
+                            <h3>3. Creative Concept & Execution</h3>
+                            <p>{selectedProject.concept}</p>
+                        </FadeInSection>
                     </>
                 ) : (
                     <>
-                        <h3>1. Overview & Existing Problem</h3>
-                        <p>{selectedProject.summary}</p>
-                        <p><strong>Problem Statement:</strong> {selectedProject.problem}</p>
+                        <FadeInSection delay={80}>
+                            <h3>1. Overview & Existing Problem</h3>
+                            <p>{selectedProject.summary}</p>
+                            <p><strong>Problem Statement:</strong> {selectedProject.problem}</p>
+                        </FadeInSection>
 
-                        <h3>2. Competitive Analysis (SWOT)</h3>
-                        <ul>
-                            {selectedProject.swot?.map((item, idx) => (
-                                <li key={idx} style={{ marginBottom: 8 }}>
-                                    <strong>{item.competitor}:</strong> Pros — {item.pros} | Cons — {item.cons}
-                                </li>
-                            ))}
-                        </ul>
+                        <FadeInSection delay={120}>
+                            <h3>2. Competitive Analysis (SWOT)</h3>
+                            <ul>
+                                {selectedProject.swot?.map((item, idx) => (
+                                    <li key={idx} style={{ marginBottom: 8 }}>
+                                        <strong>{item.competitor}:</strong> Pros — {item.pros} | Cons — {item.cons}
+                                    </li>
+                                ))}
+                            </ul>
+                        </FadeInSection>
 
-                        <h3>3. Key Features</h3>
-                        <ul>
-                            {selectedProject.features?.map((feat, idx) => (
-                                <li key={idx}>{feat}</li>
-                            ))}
-                        </ul>
+                        <FadeInSection delay={160}>
+                            <h3>3. Key Features</h3>
+                            <ul>
+                                {selectedProject.features?.map((feat, idx) => (
+                                    <li key={idx}>{feat}</li>
+                                ))}
+                            </ul>
+                        </FadeInSection>
                     </>
                 )}
 
-                <h3>{isVideo ? '4. Video Showcase' : '4. Demo Video'}</h3>
-                <div style={styles.videoWrapper}>
-                    <iframe
-                        src={selectedProject.videoUrl}
-                        title={selectedProject.title}
-                        style={styles.iframe}
-                        allowFullScreen
-                    />
-                </div>
+                <FadeInSection delay={100}>
+                    <h3>{isVideo ? '4. Video Showcase' : '4. Demo Video'}</h3>
+                    <div style={styles.videoWrapper}>
+                        <iframe
+                            src={selectedProject.videoUrl}
+                            title={selectedProject.title}
+                            style={styles.iframe}
+                            allowFullScreen
+                        />
+                    </div>
 
-                <a href={selectedProject.githubUrl} target="_blank" rel="noreferrer" style={styles.repoLink}>
-                    {isVideo ? 'Watch on YouTube →' : 'View Source Code / Project Link →'}
-                </a>
+                    <a href={selectedProject.githubUrl} target="_blank" rel="noreferrer" style={styles.repoLink}>
+                        {isVideo ? 'Watch on YouTube →' : 'View Source Code / Project Link →'}
+                    </a>
+                </FadeInSection>
             </section>
         );
     }
@@ -280,23 +298,26 @@ const Portfolio = ({ selectedProject, setSelectedProject }) => {
 
                 return (
                     <div key={category} style={styles.categorySection}>
-                        <h2 style={styles.categoryTitle}>{category}</h2>
+                        <FadeInSection>
+                            <h2 style={styles.categoryTitle}>{category}</h2>
+                        </FadeInSection>
 
                         <div style={styles.grid}>
-                            {categoryProjects.map((project) => (
-                                <div
-                                    key={project.id}
-                                    onClick={() => setSelectedProject(project)}
-                                    onMouseEnter={() => setHoveredCard(project.id)}
-                                    onMouseLeave={() => setHoveredCard(null)}
-                                    style={{
-                                        ...styles.card,
-                                        ...(hoveredCard === project.id ? styles.cardHovered : {}),
-                                    }}
-                                >
-                                    <p style={styles.summary}>{project.summary}</p>
-                                    <button style={styles.caseBtn}>View Case Study</button>
-                                </div>
+                            {categoryProjects.map((project, idx) => (
+                                <FadeInSection key={project.id} delay={(idx % 2) * 120}>
+                                    <div
+                                        onClick={() => setSelectedProject(project)}
+                                        onMouseEnter={() => setHoveredCard(project.id)}
+                                        onMouseLeave={() => setHoveredCard(null)}
+                                        style={{
+                                            ...styles.card,
+                                            ...(hoveredCard === project.id ? styles.cardHovered : {}),
+                                        }}
+                                    >
+                                        <p style={styles.summary}>{project.summary}</p>
+                                        <button style={styles.caseBtn}>View Case Study</button>
+                                    </div>
+                                </FadeInSection>
                             ))}
                         </div>
                     </div>

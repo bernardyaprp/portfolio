@@ -6,14 +6,16 @@ const SHOWCASE = {
         title: 'VTuber Content & Motion Edits',
         caption: 'High-retention stream highlights, expressive kinetic subtitles, and comedic pacing crafted in DaVinci Resolve.',
         tags: ['DaVinci Resolve', 'Fusion VFX', 'Kinetic Subtitles', 'VTuber Clips'],
-        isVideoEmbed: true,
+        videoUrl: 'https://www.youtube.com/embed/p-0W0RKmumc',
+        videoTitle: 'The ONE Item That Solves EVERYTHING In 7 Days To Die!',
     },
     game: {
         label: 'GAME DEV',
         title: '2D, 3D & VR Worlds',
         caption: 'Interactive physics, C# gameplay systems, and immersive VR environments built in Unity.',
         tags: ['Unity', 'C#', 'VR', '3D Level Design'],
-        mediaPlaceholder: '▶  GAMEPLAY SHOWREEL / UNITY SCENE',
+        videoUrl: 'https://youtube.com/embed/Ca91FziYCDw',
+        videoTitle: '3D Dungeon Top-Down Shooter — Unity Gameplay Demo',
     },
     web: {
         label: 'FULL STACK',
@@ -120,12 +122,12 @@ const ShowcaseCard = () => {
             </div>
 
             <div style={cardStyles.viewport}>
-                {activeItem.isVideoEmbed ? (
+                {activeItem.videoUrl ? (
                     <iframe
                         width="100%"
                         height="100%"
-                        src="https://www.youtube.com/embed/p-0W0RKmumc"
-                        title="The ONE Item That Solves EVERYTHING In 7 Days To Die!"
+                        src={activeItem.videoUrl}
+                        title={activeItem.videoTitle}
                         frameBorder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         referrerPolicy="strict-origin-when-cross-origin"

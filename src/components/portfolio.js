@@ -1,5 +1,12 @@
 import React, { useState } from 'react';
 import FadeInSection from './fadein';
+import game3D1 from './images/3DGame1.png';
+import game3D2 from './images/3DGame2.png';
+import game2D1 from './images/2DGame1.png';
+import game2D2 from './images/2DGame2.png';
+import vrGame1 from './images/VRGame1.png';
+import vrGame2 from './images/VRGame2.png';
+import vrGame3 from './images/VRGame3.png';
 
 const styles = {
     categorySection: {
@@ -35,6 +42,31 @@ const styles = {
         border: '1px solid #27272A',
         display: 'block',
     },
+    detailImage: {
+        width: '100%',
+        maxHeight: 420,
+        objectFit: 'cover',
+        borderRadius: 8,
+        marginTop: 15,
+        marginBottom: 20,
+        border: '1px solid #3F3F46',
+        display: 'block',
+    },
+    detailImageGrid: {
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+        gap: 16,
+        marginTop: 15,
+        marginBottom: 20,
+    },
+    detailGridImage: {
+        width: '100%',
+        aspectRatio: '16 / 9',
+        objectFit: 'cover',
+        borderRadius: 8,
+        border: '1px solid #3F3F46',
+        display: 'block',
+    },
     summary: {
         color: '#FFFFFF',
         lineHeight: 1.5,
@@ -57,7 +89,7 @@ const styles = {
     },
     stickyBar: {
         position: 'sticky',
-        top: 0,
+        top: 48,
         zIndex: 10,
         backgroundColor: '#111113',
         paddingTop: 10,
@@ -113,7 +145,6 @@ const CATEGORIES = [
     'VR / Immersive Tech',
     'Video Editing',
 ];
-
 const PROJECTS = [
     {
         id: 1,
@@ -128,7 +159,6 @@ const PROJECTS = [
         ],
         features: ['Product Filtering', 'Shopping Cart', 'User Authentication'],
         skills: ['Full Stack Web Development', 'Database Design'],
-        videoUrl: 'https://youtube.com',
         githubUrl: 'https://github.com',
     },
     {
@@ -144,67 +174,86 @@ const PROJECTS = [
         ],
         features: ['Drag-and-Drop Tasks', 'Deadline Reminders', 'Progress Bar'],
         skills: ['React', 'Front-End Development'],
-        videoUrl: 'https://youtube.com',
         githubUrl: 'https://github.com',
     },
     {
         id: 3,
-        title: '3D Survival Adventure',
+        title: '3D Dungeon Top-Down Shooter (GLP Project)',
         category: 'Game Development',
-        image: 'https://placehold.co',
-        summary: 'A third-person 3D exploration and puzzle game built in Unity.',
-        problem: 'Many indie 3D puzzle games lack intuitive visual cues for new players.',
-        swot: [
-            { competitor: 'Portal', pros: 'Strong physics mechanics', cons: 'Steep learning curve for casual players' },
-            { competitor: 'Monument Valley', pros: 'Clean visual guidance', cons: 'Limited 3D camera freedom' },
+        image: game3D1,
+        detailImage: game3D2,
+        summary: 'A 3D top-down dungeon shooter built in Unity featuring 3 interactive player mechanics, a boss encounter, and iterative improvements driven by user playtesting.',
+        problem: 'Early playtesting revealed dim dungeon visibility, missing wall collisions, player movement during cutscenes, and the lack of hold-to-shoot controls.',
+        playtestResults: [
+            '100% of testers reported enjoying the core gameplay loop and rated the overall difficulty as well-balanced (66.7% "Not too difficult", 33.3% "A bit").',
+            '50% of testers noted the dungeon lighting was slightly dim—resolved by adjusting brazier and ambient lighting for clearer navigation.',
+            'Fixed critical playtest bugs: added click-and-hold shooting, locked player movement during cutscenes, sealed gaps in dungeon wall geometry, and scaled up the boss enemy.',
         ],
-        features: ['Dynamic Lighting', 'Physics Puzzles', 'Checkpoint Save System'],
-        skills: ['3D Game Development', 'C# Scripting', 'Level Design'],
+        features: [
+            '3 In-Game Player Interactions & Collectibles (Health Potions, Braziers, Interactive Props)',
+            'Click-and-Hold Fireball Combat & Boss Fight Encounter',
+            'Cutscene Camera & Movement Locking',
+            'Iterative Lighting & Dungeon Wall Collision Fixes Based on User Feedback',
+        ],
+        skills: ['Unity 3D', 'C# Scripting', 'Level & Lighting Design', 'User Playtesting & Iteration'],
         videoUrl: 'https://youtube.com',
-        githubUrl: 'https://github.com',
+        githubUrl: 'https://forms.gle',
+        linkLabel: 'View Playtest Feedback Form →',
     },
     {
         id: 4,
-        title: 'Retro 2D Platformer',
+        title: '2D Fantasy Top-Down Zombie Shooter',
         category: 'Game Development',
-        image: 'https://placehold.co',
-        summary: 'A fast-paced 2D pixel-art action platformer with custom sprite animations.',
-        problem: 'Browser-based 2D platformers often suffer from floaty jump physics and unresponsive controls.',
+        image: game2D1,
+        detailImage: game2D2,
+        summary: 'A 2D fantasy top-down zombie shooter built in Unity where players fight through hordes of zombies to locate and collect the treasure chest to win.',
+        problem: 'Top-down survival shooters can feel aimless without a clear objective—combining wave combat with a chest-collection win condition creates tension between fighting and navigating.',
         swot: [
-            { competitor: 'Celeste', pros: 'Tight movement controls', cons: 'High difficulty barrier' },
-            { competitor: 'Super Mario Web', pros: 'Accessible gameplay', cons: 'Repetitive level mechanics' },
+            { competitor: 'Vampire Survivors', pros: 'Addictive horde combat', cons: 'Purely timer-based survival without a physical goal to reach' },
+            { competitor: 'Enter the Gungeon', pros: 'Tight top-down shooting', cons: 'High mechanical complexity for casual players' },
         ],
-        features: ['Coyote-Time Jump Physics', 'Boss Fight AI', 'Collectible System'],
-        skills: ['2D Game Development', 'Sprite Animation'],
-        videoUrl: 'https://youtube.com',
+        features: [
+            'Top-Down Movement & Aiming Combat System',
+            'Zombie Enemy AI & Wave Spawning',
+            'Treasure Chest Objective & Win-State Trigger',
+            '2D Fantasy Tilemap Environment & Sprite Animations',
+        ],
+        skills: ['Unity 2D', 'C# Scripting', '2D Enemy AI', 'Tilemap & Level Design'],
         githubUrl: 'https://github.com',
     },
     {
         id: 5,
-        title: 'VR Escape Room Experience',
+        title: 'VR PC Building Simulator',
         category: 'VR / Immersive Tech',
-        image: 'https://placehold.co',
-        summary: 'An interactive virtual reality puzzle room built for Oculus/Meta Quest.',
-        problem: 'First-time VR users often experience motion sickness from artificial joystick movement.',
+        image: vrGame1,
+        detailImages: [vrGame2, vrGame3],
+        summary: 'An interactive virtual reality PC building simulator where players teleport around a virtual workshop and assemble a computer part by part.',
+        problem: 'Beginners often find physical PC building intimidating due to fragile, expensive hardware components—while smooth joystick movement in VR can trigger motion sickness.',
         swot: [
-            { competitor: 'The Room VR', pros: 'Tactile object interactions', cons: 'Paid title with long setup' },
-            { competitor: 'Rec Room', pros: 'Free and social', cons: 'Can cause motion sickness during fast movement' },
+            { competitor: 'PC Building Simulator', pros: 'Detailed hardware catalog and realistic assembly', cons: 'Flat-screen desktop controls lack physical spatial immersion' },
+            { competitor: 'Job Simulator VR', pros: 'Intuitive VR object grabbing and interactions', cons: 'Focused on comedic mini-games rather than structured hardware assembly' },
         ],
-        features: ['Teleport Locomotion', 'Hand-Tracking Grab Mechanics', 'Spatial Audio Clues'],
-        skills: ['VR Development', '3D Interaction Design'],
-        videoUrl: 'https://youtube.com',
+        features: [
+            'Teleport Locomotion for Comfort-Friendly VR Room Navigation',
+            'VR Hand-Grab & Snap-to-Slot PC Component Assembly (Motherboard, CPU, RAM, GPU, PSU)',
+            'Step-by-Step Guided Build Progression',
+            'Interactive 3D Workshop Environment Built in Unity XR',
+        ],
+        skills: ['Unity XR / VR Development', 'C# Scripting', '3D Interaction & Snap Mechanics', 'Teleport Locomotion'],
         githubUrl: 'https://github.com',
     },
     {
         id: 6,
-        title: 'VTuber Scripted Short — YouTube Short',
+        title: 'The ONE Item That Solves EVERYTHING In 7 Days To Die!',
         category: 'Video Editing',
-        image: 'https://placehold.co',
-        summary: 'A fast-paced, under-1-minute vertical highlight clip edited for a VTuber.',
-        audience: 'General livestream viewers, VTuber fans, and casual mobile audiences scrolling short-form feeds.',
-        concept: 'Focused on comedic timing and retention using layered sound effects (SFX), dynamic zoom cuts, and animated subtitles to highlight key reactions.',
-        skills: ['Video Editing', 'Audio Mixing & SFX', 'Motion Graphics'],
-        videoUrl: 'https://youtube.com',
+        image: 'https://i.ytimg.com/vi/p-0W0RKmumc/hqdefault.jpg',
+        summary: 'A high-retention gaming highlight edit crafted in DaVinci Resolve featuring expressive kinetic subtitles, layered sound effects, and comedic pacing.',
+        audience: 'Survival gaming fans, 7 Days To Die players, and YouTube viewers looking for fast-paced, entertaining gameplay highlights.',
+        concept: 'Structured around a strong hook and comedic timing—using dynamic zoom cuts, custom SFX, Fusion VFX accents, and animated kinetic subtitles to keep viewers engaged throughout the clip.',
+        skills: ['DaVinci Resolve', 'Fusion VFX', 'Kinetic Subtitles', 'Audio Mixing & SFX'],
+        videoUrl: 'https://youtube.com/embed/p-0W0RKmumc', 
+        githubUrl: 'https://carrd.co',
+        linkLabel: 'View More Edits on Carrd →',
     },
 ];
 const Portfolio = ({ selectedProject, setSelectedProject }) => {
@@ -235,6 +284,25 @@ const Portfolio = ({ selectedProject, setSelectedProject }) => {
                     <p>
                         <strong>Category:</strong> {selectedProject.category} | <strong>Skills:</strong> {selectedProject.skills.join(', ')}
                     </p>
+                    {selectedProject.detailImage && (
+                        <img
+                            src={selectedProject.detailImage}
+                            alt={`${selectedProject.title} Preview`}
+                            style={styles.detailImage}
+                        />
+                    )}
+                    {selectedProject.detailImages && (
+                        <div style={styles.detailImageGrid}>
+                            {selectedProject.detailImages.map((imgSrc, idx) => (
+                                <img
+                                    key={idx}
+                                    src={imgSrc}
+                                    alt={`${selectedProject.title} Screenshot ${idx + 2}`}
+                                    style={styles.detailGridImage}
+                                />
+                            ))}
+                        </div>
+                    )}
                 </FadeInSection>
 
                 {isVideo ? (
@@ -263,14 +331,28 @@ const Portfolio = ({ selectedProject, setSelectedProject }) => {
                         </FadeInSection>
 
                         <FadeInSection>
-                            <h3>2. Competitive Analysis (SWOT)</h3>
-                            <ul>
-                                {selectedProject.swot?.map((item, idx) => (
-                                    <li key={idx} style={{ marginBottom: 8 }}>
-                                        <strong>{item.competitor}:</strong> Pros — {item.pros} | Cons — {item.cons}
-                                    </li>
-                                ))}
-                            </ul>
+                            <h3>
+                                {selectedProject.playtestResults
+                                    ? '2. Playtesting & Iterative Improvements'
+                                    : '2. Competitive Analysis (SWOT)'}
+                            </h3>
+                            {selectedProject.playtestResults ? (
+                                <ul>
+                                    {selectedProject.playtestResults.map((point, idx) => (
+                                        <li key={idx} style={{ marginBottom: 8 }}>
+                                            {point}
+                                        </li>
+                                    ))}
+                                </ul>
+                            ) : (
+                                <ul>
+                                    {selectedProject.swot?.map((item, idx) => (
+                                        <li key={idx} style={{ marginBottom: 8 }}>
+                                            <strong>{item.competitor}:</strong> Pros — {item.pros} | Cons — {item.cons}
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
                         </FadeInSection>
 
                         <FadeInSection>
@@ -285,19 +367,29 @@ const Portfolio = ({ selectedProject, setSelectedProject }) => {
                 )}
 
                 <FadeInSection>
-                    <h3>{isVideo ? '4. Video Showcase' : '4. Demo Video'}</h3>
-                    <div style={styles.videoWrapper}>
-                        <iframe
-                            src={selectedProject.videoUrl}
-                            title={selectedProject.title}
-                            style={styles.iframe}
-                            allowFullScreen
-                        />
-                    </div>
+                    {selectedProject.videoUrl && (
+                        <>
+                            <h3>{isVideo ? '4. Video Showcase' : '4. Demo Video'}</h3>
+                            <div style={styles.videoWrapper}>
+                                <iframe
+                                    src={selectedProject.videoUrl}
+                                    title={selectedProject.title}
+                                    style={styles.iframe}
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerPolicy="strict-origin-when-cross-origin"
+                                    allowFullScreen
+                                />
+                            </div>
+                        </>
+                    )}
 
                     {selectedProject.githubUrl && (
                         <a href={selectedProject.githubUrl} target="_blank" rel="noreferrer" style={styles.repoLink}>
-                            {isVideo ? 'Watch on YouTube →' : 'View Source Code / Project Link →'}
+                            {selectedProject.linkLabel
+                                ? selectedProject.linkLabel
+                                : isVideo
+                                ? 'Watch on YouTube →'
+                                : 'View Source Code / Project Link →'}
                         </a>
                     )}
                 </FadeInSection>
@@ -321,11 +413,13 @@ const Portfolio = ({ selectedProject, setSelectedProject }) => {
                             {categoryProjects.map((project) => (
                                 <FadeInSection key={project.id}>
                                     <div style={styles.card}>
-                                        <img
-                                            src={project.image}
-                                            alt={project.title}
-                                            style={styles.cardImage}
-                                        />
+                                        {project.image && (
+                                            <img
+                                                src={project.image}
+                                                alt={project.title}
+                                                style={styles.cardImage}
+                                            />
+                                        )}
                                         <p style={styles.summary}>{project.summary}</p>
                                         <button
                                             onClick={() => setSelectedProject(project)}

@@ -45,7 +45,7 @@ function AppContent() {
           @keyframes fadeSlideIn {
             from {
               opacity: 0;
-              transform: translateY(8px);
+              transform: translateY(10px);
             }
             to {
               opacity: 1;

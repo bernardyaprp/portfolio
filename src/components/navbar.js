@@ -3,10 +3,16 @@ import { NavLink } from 'react-router-dom';
 
 const styles = {
   header: {
+    position: 'sticky',
+    top: 0,
+    zIndex: 50,
+    backgroundColor: 'rgba(17, 17, 19, 0.85)',
+    backdropFilter: 'blur(8px)',
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
     borderBottom: '1px solid #27272A',
+    paddingTop: '16px',
     paddingBottom: '16px',
     marginBottom: '30px',
   },

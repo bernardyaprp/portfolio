@@ -19,18 +19,21 @@ const styles = {
         gap: 20,
     },
     card: {
-        border: '1px solid #3F3F46',
+        border: '1px solid #FFFFFF',
         borderRadius: 8,
         padding: 22,
         backgroundColor: '#18181B',
-        transition: 'background-color 0.2s ease, border-color 0.2s ease',
-        cursor: 'pointer',
         height: '100%',
         boxSizing: 'border-box',
     },
-    cardHovered: {
-        backgroundColor: '#27272A',
-        borderColor: '#71717A',
+    cardImage: {
+        width: '100%',
+        aspectRatio: '16 / 9',
+        objectFit: 'cover',
+        borderRadius: 6,
+        marginBottom: 15,
+        border: '1px solid #27272A',
+        display: 'block',
     },
     summary: {
         color: '#FFFFFF',
@@ -47,6 +50,10 @@ const styles = {
         borderRadius: 5,
         cursor: 'pointer',
         fontSize: 13,
+        transition: 'background-color 0.2s ease',
+    },
+    caseBtnHovered: {
+        backgroundColor: '#A1A1AA',
     },
     stickyBar: {
         position: 'sticky',
@@ -112,6 +119,7 @@ const PROJECTS = [
         id: 1,
         title: 'E-Commerce Web Store',
         category: 'Web Application',
+        image: 'https://placehold.co',
         summary: 'A responsive full-stack web application for browsing and purchasing tech gadgets.',
         problem: 'Small local sellers need an easy, mobile-friendly storefront without high platform fees.',
         swot: [
@@ -127,6 +135,7 @@ const PROJECTS = [
         id: 2,
         title: 'Task Tracker Dashboard',
         category: 'Web Application',
+        image: 'https://placehold.co',
         summary: 'A clean productivity web app for managing school project deadlines and milestones.',
         problem: 'Students juggle multiple module deliverables across separate spreadsheets and notes.',
         swot: [
@@ -142,6 +151,7 @@ const PROJECTS = [
         id: 3,
         title: '3D Survival Adventure',
         category: 'Game Development',
+        image: 'https://placehold.co',
         summary: 'A third-person 3D exploration and puzzle game built in Unity.',
         problem: 'Many indie 3D puzzle games lack intuitive visual cues for new players.',
         swot: [
@@ -157,6 +167,7 @@ const PROJECTS = [
         id: 4,
         title: 'Retro 2D Platformer',
         category: 'Game Development',
+        image: 'https://placehold.co',
         summary: 'A fast-paced 2D pixel-art action platformer with custom sprite animations.',
         problem: 'Browser-based 2D platformers often suffer from floaty jump physics and unresponsive controls.',
         swot: [
@@ -172,6 +183,7 @@ const PROJECTS = [
         id: 5,
         title: 'VR Escape Room Experience',
         category: 'VR / Immersive Tech',
+        image: 'https://placehold.co',
         summary: 'An interactive virtual reality puzzle room built for Oculus/Meta Quest.',
         problem: 'First-time VR users often experience motion sickness from artificial joystick movement.',
         swot: [
@@ -187,6 +199,7 @@ const PROJECTS = [
         id: 6,
         title: 'VTuber Scripted Short — YouTube Short',
         category: 'Video Editing',
+        image: 'https://placehold.co',
         summary: 'A fast-paced, under-1-minute vertical highlight clip edited for a VTuber.',
         audience: 'General livestream viewers, VTuber fans, and casual mobile audiences scrolling short-form feeds.',
         concept: 'Focused on comedic timing and retention using layered sound effects (SFX), dynamic zoom cuts, and animated subtitles to highlight key reactions.',
@@ -195,7 +208,7 @@ const PROJECTS = [
     },
 ];
 const Portfolio = ({ selectedProject, setSelectedProject }) => {
-    const [hoveredCard, setHoveredCard] = useState(null);
+    const [hoveredBtn, setHoveredBtn] = useState(null);
     const [backHovered, setBackHovered] = useState(false);
 
     if (selectedProject) {
@@ -226,30 +239,30 @@ const Portfolio = ({ selectedProject, setSelectedProject }) => {
 
                 {isVideo ? (
                     <>
-                        <FadeInSection delay={80}>
+                        <FadeInSection>
                             <h3>1. Overview</h3>
                             <p>{selectedProject.summary}</p>
                         </FadeInSection>
 
-                        <FadeInSection delay={120}>
+                        <FadeInSection>
                             <h3>2. Target Audience</h3>
                             <p>{selectedProject.audience}</p>
                         </FadeInSection>
 
-                        <FadeInSection delay={160}>
+                        <FadeInSection>
                             <h3>3. Creative Concept & Execution</h3>
                             <p>{selectedProject.concept}</p>
                         </FadeInSection>
                     </>
                 ) : (
                     <>
-                        <FadeInSection delay={80}>
+                        <FadeInSection>
                             <h3>1. Overview & Existing Problem</h3>
                             <p>{selectedProject.summary}</p>
                             <p><strong>Problem Statement:</strong> {selectedProject.problem}</p>
                         </FadeInSection>
 
-                        <FadeInSection delay={120}>
+                        <FadeInSection>
                             <h3>2. Competitive Analysis (SWOT)</h3>
                             <ul>
                                 {selectedProject.swot?.map((item, idx) => (
@@ -260,7 +273,7 @@ const Portfolio = ({ selectedProject, setSelectedProject }) => {
                             </ul>
                         </FadeInSection>
 
-                        <FadeInSection delay={160}>
+                        <FadeInSection>
                             <h3>3. Key Features</h3>
                             <ul>
                                 {selectedProject.features?.map((feat, idx) => (
@@ -271,7 +284,7 @@ const Portfolio = ({ selectedProject, setSelectedProject }) => {
                     </>
                 )}
 
-                <FadeInSection delay={100}>
+                <FadeInSection>
                     <h3>{isVideo ? '4. Video Showcase' : '4. Demo Video'}</h3>
                     <div style={styles.videoWrapper}>
                         <iframe
@@ -282,9 +295,11 @@ const Portfolio = ({ selectedProject, setSelectedProject }) => {
                         />
                     </div>
 
-                    <a href={selectedProject.githubUrl} target="_blank" rel="noreferrer" style={styles.repoLink}>
-                        {isVideo ? 'Watch on YouTube →' : 'View Source Code / Project Link →'}
-                    </a>
+                    {selectedProject.githubUrl && (
+                        <a href={selectedProject.githubUrl} target="_blank" rel="noreferrer" style={styles.repoLink}>
+                            {isVideo ? 'Watch on YouTube →' : 'View Source Code / Project Link →'}
+                        </a>
+                    )}
                 </FadeInSection>
             </section>
         );
@@ -305,17 +320,24 @@ const Portfolio = ({ selectedProject, setSelectedProject }) => {
                         <div style={styles.grid}>
                             {categoryProjects.map((project) => (
                                 <FadeInSection key={project.id}>
-                                    <div
-                                        onClick={() => setSelectedProject(project)}
-                                        onMouseEnter={() => setHoveredCard(project.id)}
-                                        onMouseLeave={() => setHoveredCard(null)}
-                                        style={{
-                                            ...styles.card,
-                                            ...(hoveredCard === project.id ? styles.cardHovered : {}),
-                                        }}
-                                    >
+                                    <div style={styles.card}>
+                                        <img
+                                            src={project.image}
+                                            alt={project.title}
+                                            style={styles.cardImage}
+                                        />
                                         <p style={styles.summary}>{project.summary}</p>
-                                        <button style={styles.caseBtn}>View Case Study</button>
+                                        <button
+                                            onClick={() => setSelectedProject(project)}
+                                            onMouseEnter={() => setHoveredBtn(project.id)}
+                                            onMouseLeave={() => setHoveredBtn(null)}
+                                            style={{
+                                                ...styles.caseBtn,
+                                                ...(hoveredBtn === project.id ? styles.caseBtnHovered : {}),
+                                            }}
+                                        >
+                                            View Work
+                                        </button>
                                     </div>
                                 </FadeInSection>
                             ))}
